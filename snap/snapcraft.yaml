@@ -1,0 +1,57 @@
+name: publisher-assistant
+title: Publisher Assistant
+base: core24
+version: '1.0.0'
+summary: Publish apps to the Snap Store without the terminal
+description: |
+  Publisher Assistant is a friendly desktop app for developers who publish to the
+  Snap Store.
+
+  * Sign in with Ubuntu One, including 2-step verification
+  * See who gets which version, promote between channels, roll out gradually
+  * New submissions: build from a project folder, register, upload, release
+  * Build the full store listing with a live preview
+  * See the snapcraft command behind every action
+license: GPL-3.0-or-later
+icon: data/icons/io.github.meanderpaul.SnapPublisher.svg
+grade: stable
+# Strict confinement: everything except "Build from a project folder" works.
+# Building needs snapcraft on the host; that option is disabled inside the snap.
+confinement: strict
+links:
+  source-code:
+    - https://github.com/meanderpaul/publisher-assistant
+  issues:
+    - https://github.com/meanderpaul/publisher-assistant/issues
+
+apps:
+  publisher-assistant:
+    command: usr/bin/snap-publisher
+    desktop: usr/share/applications/io.github.meanderpaul.SnapPublisher.desktop
+    common-id: io.github.meanderpaul.SnapPublisher
+    extensions: [gnome]
+    plugs: [network, home, password-manager-service]
+  mcp:
+    # Bridge that AI apps launch (publisher-assistant.mcp). It talks to the running app
+    # only while "Allow AI Assistants" is switched on.
+    command: usr/bin/snap-publisher-mcp
+    plugs: [home]
+
+parts:
+  publisher-assistant:
+    plugin: nil
+    source: .
+    override-build: |
+      install -d $CRAFT_PART_INSTALL/usr/bin $CRAFT_PART_INSTALL/usr/share/snap-publisher \
+        $CRAFT_PART_INSTALL/usr/share/applications $CRAFT_PART_INSTALL/usr/share/metainfo \
+        $CRAFT_PART_INSTALL/usr/share/icons/hicolor/scalable/apps
+      cp -r snap_publisher $CRAFT_PART_INSTALL/usr/share/snap-publisher/
+      install -m 755 bin/snap-publisher bin/snap-publisher-mcp $CRAFT_PART_INSTALL/usr/bin/
+      sed 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.meanderpaul.SnapPublisher.svg|' \
+        data/io.github.meanderpaul.SnapPublisher.desktop > \
+        $CRAFT_PART_INSTALL/usr/share/applications/io.github.meanderpaul.SnapPublisher.desktop
+      install -m 644 data/io.github.meanderpaul.SnapPublisher.metainfo.xml $CRAFT_PART_INSTALL/usr/share/metainfo/
+      install -m 644 data/icons/io.github.meanderpaul.SnapPublisher.svg \
+        $CRAFT_PART_INSTALL/usr/share/icons/hicolor/scalable/apps/
+    stage-packages:
+      - squashfs-tools

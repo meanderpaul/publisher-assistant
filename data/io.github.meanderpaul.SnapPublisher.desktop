@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Publisher Assistant
+GenericName=App Store Publishing
+Comment=Sign in, upload, release and build your Snap Store listing without the terminal
+Exec=snap-publisher
+Icon=io.github.meanderpaul.SnapPublisher
+Terminal=false
+Categories=Development;GTK;
+Keywords=snap;snapcraft;store;publish;release;upload;listing;
+StartupNotify=true

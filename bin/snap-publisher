@@ -1,0 +1,14 @@
+#!/usr/bin/python3
+import os
+import sys
+
+# Installed layout: /usr/share/snap-publisher/snap_publisher
+for base in (os.path.join(os.path.dirname(os.path.realpath(__file__)), ".."), "/usr/share/snap-publisher",
+             os.path.join(os.environ.get("SNAP", ""), "usr/share/snap-publisher")):
+    if os.path.isdir(os.path.join(base, "snap_publisher")):
+        sys.path.insert(0, os.path.abspath(base))
+        break
+
+from snap_publisher.app import main  # noqa: E402
+
+sys.exit(main())

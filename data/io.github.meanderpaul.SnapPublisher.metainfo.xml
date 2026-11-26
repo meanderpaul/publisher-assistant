@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.meanderpaul.SnapPublisher</id>
+  <name>Publisher Assistant</name>
+  <summary>Publish apps to the Snap Store without the terminal</summary>
+  <developer id="io.github.meanderpaul">
+    <name>Meanderpaul</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Publisher Assistant is a friendly desktop app for developers who publish to the Snap Store.</p>
+    <ul>
+      <li>Sign in with your Ubuntu One account, including 2-step verification</li>
+      <li>See who gets which version of your app, promote between channels, roll out gradually or roll back</li>
+      <li>Start a new submission: build from your project folder, register the name, upload and release</li>
+      <li>Build the full store listing page with a live preview: title, summary, description, icon, banner, screenshots, categories, links and licence</li>
+      <li>See the snapcraft command behind every action</li>
+    </ul>
+    <p>Not affiliated with Canonical. Snap and Snapcraft are trademarks of Canonical Ltd.</p>
+  </description>
+  <launchable type="desktop-id">io.github.meanderpaul.SnapPublisher.desktop</launchable>
+  <url type="homepage">https://github.com/meanderpaul/publisher-assistant</url>
+  <url type="bugtracker">https://github.com/meanderpaul/publisher-assistant/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-11-26">
+      <description><p>First release.</p></description>
+    </release>
+  </releases>
+</component>

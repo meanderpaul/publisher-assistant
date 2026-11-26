@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit and UI smoke tests
+        run: python3 -m unittest discover -s tests -t . -v
+      - name: Check GTK imports on a real GTK4/libadwaita stack
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-secret-1 xvfb appstream desktop-file-utils
+          appstreamcli validate --no-net data/io.github.meanderpaul.SnapPublisher.metainfo.xml
+          desktop-file-validate data/io.github.meanderpaul.SnapPublisher.desktop
+          xvfb-run -a python3 -c "
+          import sys; sys.path.insert(0, '.')
+          from snap_publisher.app import SnapPublisherApp
+          from snap_publisher.ui import window, login, releases, listing_page, submit
+          print('UI modules import OK')"
+      - name: Build .deb
+        run: sh build-deb.sh
+      - name: Test install
+        run: |
+          sudo apt-get install -y ./dist/*.deb
+          test -x /usr/bin/snap-publisher
+          sudo apt-get purge -y snap-publisher
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: dist/*.deb
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.deb
